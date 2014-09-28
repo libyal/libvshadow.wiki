@@ -13,7 +13,6 @@ import pyvshadow
 
 vshadow_volume = pyvshadow.volume()
 
-
 vshadow_volume.open("image.raw")
 
 vshadow_volume.close()
@@ -28,7 +27,6 @@ import pyvshadow
 file_object = open("image.raw", "rb")
 
 vshadow_volume = pyvshadow.volume()
-
 
 vshadow_volume.open_file_object(file_object)
 
