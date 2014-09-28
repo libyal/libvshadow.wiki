@@ -468,6 +468,8 @@ To build libvshadow using the Debian package tools make sure you have the follow
 sudo apt-get install build-essential debhelper fakeroot autotools-dev libfuse-dev python-dev
 ```
 
+If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
+
 To build the Debian packages change into the source directory and run:
 ```
 cp -rf dpkg debian
