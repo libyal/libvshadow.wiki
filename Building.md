@@ -32,7 +32,7 @@ To retrieve the source from the git repository make sure to install: git, acloca
 
 To download and prepare the source for building run:
 ```
-git clone https://code.google.com/p/libvshadow/
+git clone https://github.com/libyal/libvshadow.git
 cd libvshadow/
 ./synclibs.sh
 ./autogen.sh
