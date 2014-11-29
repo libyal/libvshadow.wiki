@@ -12,7 +12,7 @@ Or directly packaged with different package managers:
 
 # Getting the source
 ## Source package
-To retrieve the source package go to the [downloads](https://googledrive.com/host/0B3fBvzttpiiSZDZXRFVMdnZCeHc/) page and download the file named:
+To retrieve the source package go to the [downloads](https://github.com/libyal/libvshadow/releases) page and download the file named:
 ```
 libvshadow-alpha-<version>.tar.gz
 ```

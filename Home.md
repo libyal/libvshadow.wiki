@@ -16,5 +16,6 @@ Work in progress:
 
 For more information see:
 * [How to build from source](https://github.com/libyal/libvshadow/wiki/Building)
-* [Downloads](https://googledrive.com/host/0B3fBvzttpiiSZDZXRFVMdnZCeHc/)
+* [Downloads](https://github.com/libyal/libvshadow/releases)
+* [Documentation](https://googledrive.com/host/0B3fBvzttpiiSZDZXRFVMdnZCeHc/)
 
