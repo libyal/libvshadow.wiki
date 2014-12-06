@@ -15,17 +15,17 @@ To mount a VSS volume you can either:
 
 To mount directly from a device file:
 ```
-vshadowmountNone /dev/sda2 /mnt/vssvolume/
+vshadowmount /dev/sda2 /mnt/vssvolume/
 ```
 
 To mount directly our of a RAW storage media image at a certain offset:
 ```
-vshadowmountNone -o 524288 image.raw /mnt/vssvolume/
+vshadowmount -o 524288 image.raw /mnt/vssvolume/
 ```
 
 Note that vshadowmount takes an offset in bytes if you're copying the output from mmls multiply by the sector size:
 ```
-vshadowmountNone -o $(( 1024 * 512 )) image.raw /mnt/vssvolume/
+vshadowmount -o $(( 1024 * 512 )) image.raw /mnt/vssvolume/
 ```
 
 This will expose a device file that provides the RAW volume data contained in the VSS volume.
@@ -78,13 +78,13 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the vshadowmount -X option:
 ```
-vshadowmount -X allow_rootNone image.raw /mnt/vssvolume/
+vshadowmount -X allow_root image.raw /mnt/vssvolume/
 ```
 
 ## Windows
 To mount a VSS volume on Windows:
 ```
-vshadowmountNone -o 524288 image.raw x:
+vshadowmount -o 524288 image.raw x:
 ```
 
 At the moment the vshadowmount keeps a hold on the console.
