@@ -1,23 +1,29 @@
+# Read first
+GitHub will offer you the download options "Source code (zip)" and "Source code (tar.gz)". These are copies of the source, as-is, in the git repository and not suited for distribution. Instead it is highly recommend to use the provided [source distribution package](Building#source-distribution-package), which contains all the necessary dependencies.
+
 # Introduction
 The libvshadow source code can be build with different compilers:
-* Using GNU Compiler Collection (GCC)
-  * Using Cygwin
-* Using Minimalist GNU for Windows (MinGW)
-* Using Microsoft Visual Studio
+
+* [Using GNU Compiler Collection (GCC)](Building#using-gnu-compiler-collection-gcc)
+  * [Using Cygwin](Building#cygwin)
+* [Using Minimalist GNU for Windows (MinGW)](Building#using-minimalist-gnu-for-windows-mingw)
+* [Using Microsoft Visual Studio](Building#using-microsoft-visual-studio)
 
 Or directly packaged with different package managers:
-* Using Debian package tools (DEB)
-* Using RedHat package tools (RPM)
-* Using Mac OS X pkgbuild
+
+* [Using Debian package tools (DEB)](Building#using-debian-package-tools-deb)
+* [Using RedHat package tools (RPM)](Building#using-redhat-package-tools-rpm)
+* [Using Mac OS X pkgbuild](Building#using-mac-os-x-pkgbuild)
+* [Using setup.py](Building#using-setuppy)
 
 # Getting the source
-## Source package
-To retrieve the source package go to the [downloads](https://github.com/libyal/libvshadow/releases) page and download the file named:
+## Source distribution package
+To retrieve the source distribution package go to the [downloads](https://github.com/libyal/libvshadow/releases) page and download the file named:
 ```
 libvshadow-alpha-<version>.tar.gz
 ```
 
-To extract the source package run:
+To extract the source distribution package run:
 ```
 tar xfv libvshadow-alpha-<version>.tar.gz
 ```
@@ -30,9 +36,10 @@ libvshadow-<version>
 ## Git
 **Note that the git repository holds the development version of the source code.**
 
-**If you are not developing it is recommended that you download a source package instead.**
+**If you are not developing it is recommended that you download a source distribution package instead.**
 
 To retrieve the source from the git repository make sure to install:
+
 * git
 * aclocal
 * autoconf
@@ -52,6 +59,12 @@ cd libvshadow/
 
 The source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".
 
+### Debian/Ubuntu
+On Debian based Linux distributions such as Ubuntu install the following packages:
+```
+sudo apt install autoconf automake autopoint libtool pkg-config
+```
+
 ### Mac OS X
 On Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
 Install the following packages:
@@ -59,15 +72,23 @@ Install the following packages:
 sudo port install autoconf automake gettext libtool pkgconfig
 ```
 
+### Microsoft Visual Studio
+Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'll need to use the Windows PowerShell scripts instead:
+```
+git clone https://github.com/libyal/libvshadow.git
+cd libvshadow\
+.\synclibs.ps1
+.\autogen.ps1
+```
+
+Check "appveyor.yml" to make sure there are additional PowerShell scripts you need to run.
+
 # Using GNU Compiler Collection (GCC)
 
 Before you build the libvshadow source code using the GNU Compiler Collection (GCC) you'll need to have compilation and build tools installed.
+
 * On a Linux system make sure you have build-essential (Debian-based) or the Development Tools (RedHat-based) packages installed.
 * On a Mac OS X system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
-
-If you want to be able to use vshadowmount, make sure that:
-* on a Linux system you have libfuse-dev (Debian-based) or fuse-devel (RedHat-based) installed.
-* on a Mac OS X system, you have OSXFuse (http://osxfuse.github.com/) installed.
 
 To build the libvshadow source code change into the source directory and run the following commands:
 ```
@@ -108,8 +129,9 @@ To make a static library add --enable-shared=no to configure, .e.g:
 
 ## Static executables
 Some distributions provide separate packages for static versions of libraries. Make sure you have a static versions of:
+
 * glibc
-* fuse (optional, can be disabled by --with-libfuse=no)
+
 
 To make static executables add --enable-static-executables=yes to configure, .e.g:
 ```
@@ -120,6 +142,7 @@ To make static executables add --enable-static-executables=yes to configure, .e.
 To compile the Python-bindings you'll need the Python development files.
 
 Make sure that on:
+
 * a Linux machine, you have python-dev (Debian-based) or python-devel (RedHat-based) installed.
 * a Mac OS X machine, XCode if you're using a different Python source tree see Mac OS X notes below.
 
@@ -130,6 +153,7 @@ Adding --enable-python when running ./configure will enable the Python-bindings 
 
 ## Cygwin
 If you want to use Cygwin to build libvshadow make sure to have the following packages installed:
+
 * autoconf
 * automake
 * binutils
@@ -156,6 +180,7 @@ vshadowtools/.libs/vshadowmount.exe
 Make sure you use define LIBVSHADOW_DLL_IMPORT before including <libvshadow.h>.
 
 To be able to use the DLL on other systems than the build system you'll also need to provide:
+
 * cygwin1.dll
 
 ## Mac OS X
@@ -328,6 +353,7 @@ make
 Make sure you use define LIBVSHADOW_DLL_IMPORT before including <libvshadow.h>.
 
 To be able to use the DLL on other systems than the build system you'll also need to provide:
+
 * libgcc_s_dw2-1.dll (or equivalent)
 
 ## Troubleshooting
@@ -353,9 +379,6 @@ Also see the section: Microsoft Visual Studio 2010 express and 64-bit compilatio
 Note that if you want to build libvshadow from source checked out of git with Visual Studio make sure the autotools are able to make a distribution package of libvshadow before trying to build it.
 You can create distribution package by running: "make dist".
 
-If you want to be able to use vshadowmount you'll need Dokan library see the corresponding section below.
-Otherwise ignore or remove the dokan_dll and vshadowmount Visual Studio project files.
-
 
 ## Verbose and debug output
 To troubleshoot issues or for low-level format analysis libvshadow supports verbose and debug output.
@@ -370,26 +393,6 @@ Add the following definitions:
 #define HAVE_VERBOSE_OUTPUT     1
 #define HAVE_DEBUG_OUTPUT       1
 ```
-
-## Dokan library
-Get the Dokan installation from: http://dokan-dev.net/en/ and install the driver.
-
-Get the source.
-```
-svn checkout http://dokan.googlecode.com/svn/trunk/ dokan
-```
-
-The Visual Studio project files expect the source directory to be named dokan and located in the directory containing the libvshadow-```<version>``` directory.
-
-Download [dokan.patch](https://googledrive.com/host/0B3fBvzttpiiSZDA2Y3hBeWRUUzg/dokan.patch).
-
-Apply the patch:
-```
-cd dokan
-patch -p1 < ../dokan.patch
-```
-
-The Dokan library is now ready to be build from the libvshadow Visual Studio solution file and will be named dokan.dll.
 
 ## Python-bindings
 To compile the pyvshadow Python-bindings you'll need the Python development files which are part of the Python.org windows installer package.
@@ -451,6 +454,7 @@ express you'll need at least the 2010 version.
 ### Microsoft Visual Studio 2010
 First make sure to enabling 64-bit compilation support on Microsoft Visual
 Studio 2010 express. Since this can be a tedious process, some relevant links:
+
 * http://msdn.microsoft.com/en-us/library/vstudio/9yb4317s(v=vs.100).aspx
 * http://support.microsoft.com/kb/2519277
 
@@ -462,10 +466,10 @@ Configuration manager -> Active solution platform
 ```
 
 Select "```<New>```"
+
 * Type or select the new platform: "x64"
 * Copy settings from: "Win32"
 * Create new project platforms: enabled
-
 
 Additionally for every project change:
 ```
@@ -489,7 +493,7 @@ sh msvscpp/scripts/vs2010_x64.sh
 
 To build libvshadow using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev libfuse-dev python-dev
+sudo apt-get install build-essential debhelper fakeroot autotools-dev python-all-dev python3-all-dev
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -505,6 +509,7 @@ This will create the following files in the parent directory:
 libvshadow_<version>-1_<arch>.deb
 libvshadow-dev_<version>-1_<arch>.deb
 libvshadow-python_<version>-1_<arch>.deb
+libvshadow-python3_<version>-1_<arch>.deb
 libvshadow-tools_<version>-1_<arch>.deb
 ```
 
@@ -516,7 +521,7 @@ sudo dpkg -i libvshadow_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libvshadow using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build fuse-devel python-devel
+yum install rpm-build python-devel python3-devel
 ```
 
 To build:
@@ -530,6 +535,7 @@ This will create the following files in the rpmbuild directory:
 ~/rpmbuild/RPMS/<arch>/libvshadow-<version>-1.<arch>.rpm
 ~/rpmbuild/RPMS/<arch>/libvshadow-devel-<version>-1.<arch>.rpm
 ~/rpmbuild/RPMS/<arch>/libvshadow-python-<version>-1.<arch>.rpm
+~/rpmbuild/RPMS/<arch>/libvshadow-python3-<version>-1.<arch>.rpm
 ~/rpmbuild/RPMS/<arch>/libvshadow-tools-<version>-1.<arch>.rpm
 ~/rpmbuild/SRPMS/libvshadow-<version>-1.src.rpm
 ```
@@ -539,12 +545,12 @@ To install, e.g. the library:
 sudo rpm -ivh libvshadow-<version>-1.<arch>.rpm
 ```
 
-# Mac OS X package
+# Using Mac OS X pkgbuild
 pkgbuild can be used to create a Mac OS X package.
 
 The following instructions show how to build libvshadow.pkg and libvshadow.dmg from the command line.
 
-First build libvshadow with Python-bindings:
+First build libvshadow:
 ```
 ./configure --prefix=/usr --enable-python --with-pyprefix
 make
@@ -558,7 +564,7 @@ make install DESTDIR=$PWD/tmp
 This will make sure that library paths in the dylib file is set correctly for distribution.
 This is not the case when you use:
 ```
-./configure --prefix=$PWD/tmp
+./configure --prefix=$PWD/tmp --enable-python --with-pyprefix
 ```
 
 You can check the library paths in the dylib by running:
@@ -585,5 +591,18 @@ pkgbuild --root $PWD/tmp --identifier com.github.libyal.libvshadow --version <ve
 To create a distributable disk image:
 ```
 hdiutil create ../libvshadow-<version>.dmg -srcfolder ../libvshadow-<version>.pkg -fs HFS+
+```
+
+# Using setup.py
+setup.py can be used to create a Python-binding only build.
+
+```
+python setup.py build
+sudo python setup.py install
+```
+
+For more details see:
+```
+python setup.py --help
 ```
 
