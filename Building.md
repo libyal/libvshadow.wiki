@@ -90,6 +90,11 @@ Before you build the libvshadow source code using the GNU Compiler Collection (G
 * On a Linux system make sure you have build-essential (Debian-based) or the Development Tools (RedHat-based) packages installed.
 * On a Mac OS X system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
 
+If you want to be able to use vshadowmount, make sure that:
+
+* on a Linux system you have libfuse-dev (Debian-based) or fuse-devel (RedHat-based) installed.
+* on a Mac OS X system, you have OSXFuse (http://osxfuse.github.com/) installed.
+
 To build the libvshadow source code change into the source directory and run the following commands:
 ```
 ./configure
@@ -131,6 +136,7 @@ To make a static library add --enable-shared=no to configure, .e.g:
 Some distributions provide separate packages for static versions of libraries. Make sure you have a static versions of:
 
 * glibc
+* fuse (optional, can be disabled by --with-libfuse=no)
 
 
 To make static executables add --enable-static-executables=yes to configure, .e.g:
@@ -379,6 +385,9 @@ Also see the section: Microsoft Visual Studio 2010 express and 64-bit compilatio
 Note that if you want to build libvshadow from source checked out of git with Visual Studio make sure the autotools are able to make a distribution package of libvshadow before trying to build it.
 You can create distribution package by running: "make dist".
 
+If you want to be able to use vshadowmount you'll need Dokan library see the corresponding section below.
+Otherwise ignore or remove the dokan_dll and vshadowmount Visual Studio project files.
+
 
 ## Verbose and debug output
 To troubleshoot issues or for low-level format analysis libvshadow supports verbose and debug output.
@@ -393,6 +402,26 @@ Add the following definitions:
 #define HAVE_VERBOSE_OUTPUT     1
 #define HAVE_DEBUG_OUTPUT       1
 ```
+
+## Dokan library
+Get the Dokan installation from: http://dokan-dev.net/en/ and install the driver.
+
+Get the source.
+```
+svn checkout http://dokan.googlecode.com/svn/trunk/ dokan
+```
+
+The Visual Studio project files expect the source directory to be named dokan and located in the directory containing the libvshadow-```<version>``` directory.
+
+Download [dokan.patch](https://googledrive.com/host/0B3fBvzttpiiSZDA2Y3hBeWRUUzg/dokan.patch).
+
+Apply the patch:
+```
+cd dokan
+patch -p1 < ../dokan.patch
+```
+
+The Dokan library is now ready to be build from the libvshadow Visual Studio solution file and will be named dokan.dll.
 
 ## Python-bindings
 To compile the pyvshadow Python-bindings you'll need the Python development files which are part of the Python.org windows installer package.
@@ -478,22 +507,22 @@ Configuration Properties -> General -> Platform Toolset
 
 Into "Windows7.1SDK"
 
-If you've Cygwin installed on your Visual Studio build machine you can try
-running one of the following scripts to add the x64 settings for you:
+If you've Python installed on your Visual Studio build machine you can try
+running [msvscpp-convert](https://github.com/libyal/libyal/wiki/msvscpp-convert)
+to convert the Visual Studio 2008 solution files to 2010 format and add the x64
+settings for you.
+
 ```
-sh msvscpp/scripts/vs2008_x64.sh
+msvscpp-convert.py --to 2010 msvscpp\libcstring.sln
 ```
 
-Make sure to convert the solution first from 2008 to 2010.
-```
-sh msvscpp/scripts/vs2010_x64.sh
-```
-
+This will create a subdirectory named vs2010 which contains the Visual Studio
+2010 solution files.
 # Using Debian package tools (DEB)
 
 To build libvshadow using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev python-all-dev python3-all-dev
+sudo apt-get install build-essential debhelper fakeroot autotools-dev libfuse-dev python-all-dev python3-all-dev
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -521,7 +550,7 @@ sudo dpkg -i libvshadow_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libvshadow using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build python-devel python3-devel
+yum install rpm-build fuse-devel python-devel python3-devel
 ```
 
 To build:
