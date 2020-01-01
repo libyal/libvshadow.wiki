@@ -17,35 +17,41 @@ To mount a VSS volume you can either:
 
 To mount directly from a device file:
 ```
-vshadowmount /dev/sda2 /mnt/vssvolume/
+vshadowmount /dev/sda2 /mnt/fuse
 ```
 
 To mount directly our of a RAW storage media image at a certain offset:
 ```
-vshadowmount -o 524288 image.raw /mnt/vssvolume/
+vshadowmount -o 524288 image.raw /mnt/fuse
 ```
 
 Note that vshadowmount takes an offset in bytes if you're copying the output from mmls multiply by the sector size:
 ```
-vshadowmount -o $(( 1024 * 512 )) image.raw /mnt/vssvolume/
+vshadowmount -o $(( 1024 * 512 )) image.raw /mnt/fuse
 ```
 
 This will expose a device file that provides the RAW volume data contained in the VSS volume.
 ```
-/mnt/vssvolume/vss1
+/mnt/fuse/vshadow1
 ```
 
 If you get the error:
 ```
-No sub system to mount VSS volume.
+No sub system to mount VSHADOW.
 ```
 
 That means fuse was not detected when building the vshadowtools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
 
-You can now mount the device file as a loopback device:
+If your operating system supports loop devices, such as Linux, mount can be used
+to mount the device file as a loop device:
 ```
-mount -o loop,ro /mnt/vssvolume/vss1 /mnt/ntfs_file_system
+mount -o loop,ro /mnt/fuse/vshadow1 /mnt/file_system
+```
+
+On Mac OS hdiutil can be used to mount the device file:
+```
+hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount /mnt/fuse/vshadow1
 ```
 
 ## Obtaining the volume offset
@@ -65,7 +71,7 @@ Or directly on a partitioned RAW storage media image file:
 fdisk -l image.raw
 ```
 
-## Why is /mnt/vssvolume/ not accessible as root
+## Why is /mnt/fuse not accessible as root
 By default fuse prevents root access to the mount point when a VSS volume is mounted.
 To enable this functionality first check the fuse documentation.
 
@@ -81,7 +87,7 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the vshadowmount -X option:
 ```
-vshadowmount -X allow_root image.raw /mnt/vssvolume/
+vshadowmount -X allow_root image.raw /mnt/fuse
 ```
 
 ## Windows
@@ -94,18 +100,18 @@ At the moment the vshadowmount keeps a hold on the console.
 
 This will expose a device file that provides the RAW volume data contained in the VSS volume.
 ```
-X:\VSS1
+X:\VSHADOW1
 ```
 
 # Unmounting
-You can unmount /mnt/vssvolume/ using umount:
+You can unmount /mnt/fuse using umount:
 ```
-umount /mnt/vssvolume/
+umount /mnt/fuse
 ```
 
 Or fusermount:
 ```
-fusermount -u /mnt/vssvolume/
+fusermount -u /mnt/fuse
 ```
 
 ## Windows
