@@ -140,6 +140,13 @@ To make static executables add --enable-static-executables=yes to configure, .e.
 ./configure --enable-static-executables=yes
 ```
 
+Check if the executables can be run.
+
+Disable multi-thread support with `--enable-multi-threading-support=no` if you get an error similar to:
+```
+libcthreads_read_write_lock_grab_for_write: unable to lock read/write lock for write with error: Deadlock condition detected.
+```
+
 ## Python-bindings
 To compile the Python-bindings you'll need the Python development files.
 
@@ -160,7 +167,8 @@ If you want to use Cygwin to build libvshadow make sure to have the following pa
 * automake
 * binutils
 * gcc-core
-* gettext
+* gcc-g++
+* gettext-devel
 * libiconv
 * libtool
 * make
@@ -172,6 +180,7 @@ libvshadow/.libs/cygvshadow-0.dll
 ```
 And the following executables:
 ```
+vshadowtools/.libs/vshadowdebug.exe
 vshadowtools/.libs/vshadowinfo.exe
 vshadowtools/.libs/vshadowmount.exe
 ```
@@ -264,6 +273,7 @@ libvshadow/.libs/libvshadow-1.dll
 
 And the following executables:
 ```
+vshadowtools/.libs/vshadowdebug.exe
 vshadowtools/.libs/vshadowinfo.exe
 vshadowtools/.libs/vshadowmount.exe
 ```
@@ -472,7 +482,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libvshadow using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt install build-essential debhelper fakeroot autotools-dev libfuse-dev python-all-dev python3-all-dev
+sudo apt install build-essential debhelper fakeroot autotools-dev libfuse-dev python-dev python-setuptools python3-dev python3-setuptools
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -495,6 +505,17 @@ libvshadow-tools_<version>-1_<arch>.deb
 To install, e.g. the library:
 ```
 sudo dpkg -i libvshadow_<version>-1_<arch>.deb
+```
+
+## Troubleshooting
+
+```
+dpkg-source: error: can't build with source format '3.0 (quilt)': no upstream tarball' found at ../libvshadow-<version>.orig.tar.{bz2,gz,lzma,xz}
+```
+
+This means dpkg-buildpackage cannot find the source distribution package. Make sure it is provided as:
+```
+../libvshadow-<version>.orig.tar.gz
 ```
 
 # Using RedHat package tools (RPM)
