@@ -20,5 +20,5 @@ For more information see:
 
 * [How to build from source](https://github.com/libyal/libvshadow/wiki/Building)
 * [Downloads](https://github.com/libyal/libvshadow/releases)
-* [Documentation](https://github.com/libyal/libvshadow/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libvshadow/tree/main/documentation)
 
