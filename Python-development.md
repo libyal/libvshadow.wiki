@@ -25,17 +25,21 @@ Since pyvshadow is a wrapper around libvshadow it does not have a separate versi
 
 # Open volume
 
+## Open a volume by path
+
 ```
 vshadow_volume = pyvshadow.volume()
 
 vshadow_volume.open("image.raw")
 
+...
+
 vshadow_volume.close()
 ```
 
-The explicit call to vshadow_volume.close() is not required.
+The explicit call to vshadow_volume.close() is not required. Close only must be called once all operations on the volume have been completed.
 
-# Open volume using a file-like object
+## Open a volume using a file-like object
 
 ```
 file_object = open("image.raw", "rb")
@@ -44,10 +48,12 @@ vshadow_volume = pyvshadow.volume()
 
 vshadow_volume.open_file_object(file_object)
 
+...
+
 vshadow_volume.close()
 ```
 
-The explicit call to vshadow_volume.close() is not required.
+The explicit call to vshadow_volume.close() is not required. Close only must be called once all operations on the volume have been completed and will not close the file-like object itself.
 
 # Also see
 
